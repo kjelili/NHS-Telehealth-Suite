@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: patient-app-backend
+spec:
+  replicas: { .Values.replicaCount }
+  selector:
+    matchLabels:
+      app: patient-app-backend
+  template:
+    metadata:
+      labels:
+        app: patient-app-backend
+    spec:
+      containers:
+        - name: patient-app-backend
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 80

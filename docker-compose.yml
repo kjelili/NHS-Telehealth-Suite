@@ -1,0 +1,109 @@
+version: '3.8'
+
+services:
+  cdss:
+    build: ./services/cdss
+    container_name: nhs-cdss
+    ports:
+      - "8001:8000"
+    environment:
+      - ENVIRONMENT=development
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  virtual-consultation:
+    build: ./services/virtual-consultation
+    container_name: nhs-virtual-consultation
+    ports:
+      - "8002:8000"
+    environment:
+      - ENVIRONMENT=development
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  virtual-ward:
+    build: ./services/virtual-ward
+    container_name: nhs-virtual-ward
+    ports:
+      - "8003:8000"
+    environment:
+      - ENVIRONMENT=development
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  rpm-dashboard:
+    build: ./services/rpm-dashboard
+    container_name: nhs-rpm-dashboard
+    ports:
+      - "8004:8000"
+    environment:
+      - ENVIRONMENT=development
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  patient-app-backend:
+    build: ./services/patient-app-backend
+    container_name: nhs-patient-backend
+    ports:
+      - "8005:8000"
+    environment:
+      - ENVIRONMENT=development
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  notification-engine:
+    build: ./services/notification-engine
+    container_name: nhs-notification-engine
+    ports:
+      - "8006:8000"
+    environment:
+      - ENVIRONMENT=development
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  streamlit-app:
+    build: ./streamlit_app
+    container_name: nhs-streamlit-app
+    ports:
+      - "8501:8501"
+    environment:
+      - CDSS_SERVICE_URL=http://cdss:8000
+      - VIRTUAL_CONSULTATION_URL=http://virtual-consultation:8000
+      - VIRTUAL_WARD_URL=http://virtual-ward:8000
+      - RPM_DASHBOARD_URL=http://rpm-dashboard:8000
+      - PATIENT_APP_BACKEND_URL=http://patient-app-backend:8000
+      - NOTIFICATION_ENGINE_URL=http://notification-engine:8000
+    depends_on:
+      - cdss
+      - virtual-consultation
+      - virtual-ward
+      - rpm-dashboard
+      - patient-app-backend
+      - notification-engine
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  default:
+    name: nhs-telehealth-network

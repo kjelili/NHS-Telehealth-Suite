@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: virtual-ward
+spec:
+  replicas: { .Values.replicaCount }
+  selector:
+    matchLabels:
+      app: virtual-ward
+  template:
+    metadata:
+      labels:
+        app: virtual-ward
+    spec:
+      containers:
+        - name: virtual-ward
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 80

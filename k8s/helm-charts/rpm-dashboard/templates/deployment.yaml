@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rpm-dashboard
+spec:
+  replicas: { .Values.replicaCount }
+  selector:
+    matchLabels:
+      app: rpm-dashboard
+  template:
+    metadata:
+      labels:
+        app: rpm-dashboard
+    spec:
+      containers:
+        - name: rpm-dashboard
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 80
